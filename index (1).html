@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Rewards Portal 2026</title>
+    <style>
+        /* Screenshot Style Background */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            background-image: radial-gradient(circle, #ddd 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #333; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px 10px; 
+        }
+        
+        /* Top Live Bar */
+        .top-bar { 
+            background: #ffffff; 
+            padding: 10px 20px; 
+            font-size: 14px; 
+            font-weight: 600; 
+            border-radius: 30px; 
+            margin-bottom: 40px; 
+            display: inline-block; 
+            border: 1px solid #eee;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .live-dot { color: #28a745; animation: blink 1.5s infinite; font-size: 16px; margin-right: 5px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Main Card */
+        .container { 
+            background: #ffffff; 
+            max-width: 400px; 
+            margin: auto; 
+            padding: 30px 25px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            position: relative;
+        }
+        
+        /* Floating Logo Box */
+        .logo-box {
+            background: #1a1a1a;
+            border: 3px solid #00d2ff;
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: inline-block;
+            margin-top: -60px; 
+            margin-bottom: 15px;
+            box-shadow: 0 6px 15px rgba(0, 210, 255, 0.3);
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+        .logo-box span { color: #00d2ff; }
+
+        .title { color: #111; margin: 0; font-size: 26px; font-weight: 900; text-transform: uppercase;}
+        .subtitle { color: #0088cc; font-size: 14px; font-weight: bold; letter-spacing: 1px; margin-top: 5px; margin-bottom: 25px; text-transform: uppercase; }
+        
+        /* Input Styles */
+        .label { text-align: left; color: #666; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+        .input-wrapper { display: flex; border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 1px solid #eee; }
+        .icon-box-blue { background: #00d2ff; color: #111; padding: 12px 18px; font-size: 18px; display: flex; align-items: center; }
+        input { background: #f9f9f9; border: none; padding: 15px; width: 100%; font-size: 15px; outline: none; font-weight: bold; color: #333; }
+
+        /* Platform Icons */
+        .platform-row { display: flex; gap: 10px; margin-bottom: 25px; }
+        .platform-btn { background: #f5f5f5; border-radius: 12px; padding: 15px 0; flex-grow: 1; cursor: pointer; transition: 0.3s; font-size: 22px; border: 2px solid transparent; }
+        .platform-btn.selected, .platform-btn:hover { background: #00d2ff; border-color: #0088cc; color: #111; }
+
+        /* Big Action Button */
+        .btn { 
+            background: linear-gradient(90deg, #00d2ff 0%, #0088cc 100%);
+            color: white; 
+            border: none; 
+            padding: 18px 20px; 
+            font-size: 20px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: 900; 
+            text-transform: uppercase;
+            box-shadow: 0 6px 15px rgba(0, 136, 204, 0.4);
+            transition: 0.2s;
+            letter-spacing: 1px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 136, 204, 0.6); }
+        
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Amount Boxes */
+        .amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; margin-bottom: 25px;}
+        .amount-box { 
+            background: #f5f5f5; 
+            padding: 15px 5px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 16px; 
+            transition: 0.2s; 
+            color: #333;
+            border: 2px solid #eee;
+        }
+        .amount-box:hover { background: #e0f7fa; border-color: #00d2ff; color: #111; box-shadow: 0 4px 10px rgba(0, 210, 255, 0.2); }
+        
+        /* Progress */
+        .progress-bar { width: 100%; background: #e9ecef; border-radius: 10px; margin-top: 25px; height: 22px; overflow: hidden; border: 1px solid #ccc; }
+        .progress { width: 0%; height: 100%; background: linear-gradient(90deg, #00d2ff 0%, #0088cc 100%); transition: width 0.5s; }
+        .console { margin-top: 15px; font-size: 15px; color: #0088cc; font-weight: bold; margin-bottom: 20px; }
+        .warning { color: #dc3545; font-size: 24px; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+        
+        /* Chat Box */
+        .chat-container { background: #ffffff; max-width: 400px; margin: 30px auto; border-radius: 15px; overflow: hidden; border: none; text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 1px solid #eee; }
+        .chat-header { background: #1a1a1a; color: #00d2ff; padding: 15px; font-weight: 900; text-align: center; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+        .chat-box { height: 220px; overflow-y: auto; padding: 15px; font-size: 14px; background: #fafafa; }
+        .msg { margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #444; }
+        .msg b { color: #0088cc; }
+        .chat-input { display: flex; padding: 10px; background: #ffffff; border-top: 1px solid #eee; }
+        .chat-input input { width: 75%; padding: 12px; margin: 0; border-radius: 8px 0 0 8px; border: 1px solid #ddd; font-size: 14px; background: #f9f9f9; outline: none; }
+        .chat-input button { width: 25%; background: #1a1a1a; color: #00d2ff; border: none; font-weight: bold; border-radius: 0 8px 8px 0; cursor: pointer; text-transform: uppercase;}
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <span class="live-dot">⬤</span> Live Users Online: <span id="userCount">1245</span>
+</div>
+
+<div class="container">
+    
+    <div class="logo-box">UNIVERSAL <span>REWARDS</span> 2026 🎁</div>
+
+    <div id="step1" class="step active">
+        <h1 class="title" style="font-size: 22px; margin-bottom: 5px;">Portal is Live</h1>
+        <p class="subtitle">Claim Free Gift Cards Instantly!</p>
+
+        <div class="label">ENTER YOUR GAMER ID / USERNAME:</div>
+        <div class="input-wrapper">
+            <div class="icon-box-blue">👤</div>
+            <input type="text" id="username" placeholder="Username or Email" required>
+        </div>
+
+        <div class="label">SELECT YOUR DEVICE (iOS, Android, PC):</div>
+        <div class="platform-row">
+            <div class="platform-btn" onclick="selectPlat(this)">📱</div> 
+            <div class="platform-btn" onclick="selectPlat(this)">🍎</div> 
+            <div class="platform-btn" onclick="selectPlat(this)">🪟</div> 
+            <div class="platform-btn" onclick="selectPlat(this)">💻</div> 
+        </div>
+
+        <button class="btn" onclick="nextStep(2)">CLAIM REWARD NOW</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h1 class="title">Select Value</h1>
+        <p class="subtitle">CHOOSE YOUR GIFT CARD</p>
+        
+        <div class="amounts">
+            <div class="amount-box" onclick="startGenerator()">$50 Gift Card</div>
+            <div class="amount-box" onclick="startGenerator()">$100 Gift Card</div>
+            <div class="amount-box" onclick="startGenerator()">Premium Skins</div>
+            <div class="amount-box" onclick="startGenerator()">App Subscriptions</div>
+        </div>
+    </div>
+
+    <div id="step3" class="step">
+        <h1 class="title">Connecting...</h1>
+        <p class="subtitle">GENERATING YOUR REWARD</p>
+
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+        <div class="console" id="console">Locating user details...</div>
+    </div>
+
+    <div id="step4" class="step">
+        <div class="warning">⚠️ Verification Required</div>
+        <p style="color: #444; font-size: 15px; margin-bottom: 20px; line-height: 1.5; font-weight: 500;">
+            Hello User! Your <b>Universal Reward</b> has been successfully generated. <br><br>
+            To prevent bot traffic and server abuse, please pass a quick human verification to claim your instant reward.
+        </p>
+        
+        
+      <a href="https://unlock-file.com/?a377163" class="btn" style="display: block; text-decoration: none;">VERIFY & CLAIM 🎁</a>
+    </div>
+</div>
+
+<div class="chat-container">
+    <div class="chat-header">💬 LIVE GIVEAWAY CHAT</div>
+    <div class="chat-box" id="chatBox">
+        <div class="msg"><b>Admin:</b> Welcome to Universal Rewards Portal 2026! Please do not spam.</div>
+        <div class="msg"><b>Jake_99:</b> does this actually work for iOS?</div>
+        <div class="msg"><b>Sarah_X:</b> yes! i just got my $100 card!! 😍</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" placeholder="Connecting to live chat..." disabled>
+        <button disabled>SEND</button>
+    </div>
+</div>
+
+<script>
+    function selectPlat(element) {
+        document.querySelectorAll('.platform-btn').forEach(btn => btn.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function nextStep(step) {
+        let user = document.getElementById("username").value;
+        if(step === 2 && user === "") {
+            alert("Please enter a valid Username or Email to continue!");
+            return;
+        }
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+    }
+
+    function startGenerator() {
+        nextStep(3);
+        let progress = document.getElementById('progress');
+        let consoleText = document.getElementById('console');
+        let w = 0;
+        let messages = [
+            "Connecting to Universal Servers...", 
+            "Validating device and username...", 
+            "Bypassing standard security...", 
+            "Generating Gift Card Code...", 
+            "Securing your reward...", 
+            "Human Verification needed!"
+        ];
+        
+        let interval = setInterval(() => {
+            w += 20;
+            progress.style.width = w + '%';
+            consoleText.innerText = messages[Math.floor((w-1)/20)];
+            if(w >= 100) {
+                clearInterval(interval);
+                setTimeout(() => nextStep(4), 1000); 
+            }
+        }, 1200);
+    }
+
+    setInterval(() => {
+        let currentUsers = parseInt(document.getElementById("userCount").innerText);
+        let change = Math.floor(Math.random() * 5) - 2;
+        if(currentUsers + change > 1000) {
+            document.getElementById("userCount").innerText = currentUsers + change;
+        }
+    }, 4000);
+
+    let chatNames = [
+        "Mike_T", "Lizzie", "GamerBoy", "Guest_91", "David", "Emma_L", "Chris", "JasonX", 
+        "Alex99", "Sarah_Smiles", "King_John", "Guest_402", "ProGamer_X", "EmilyR", "Ninja_007", 
+        "Lucy_Lu", "MarkyMark", "Guest_771", "Jessica_W", "Tommy_B", "CoolKid9", "Amanda_J", 
+        "Guest_110", "Tyler_Boss", "Chloe_Stars", "Ryan_M", "BeastMode_On", "Guest_883"
+    ];
+    
+    let chatMessages = [
+        "Just verified, waiting for it!", 
+        "omg the universal reward actually worked 😭", 
+        "Thanks for the $100 gift card", 
+        "is this safe?", 
+        "yes completely safe, did it yesterday too on PC", 
+        "bruh I thought this was fake but I got the skins", 
+        "how long does verification take?", 
+        "took me like 2 mins lol",
+        "wow $50 just hit my account! 🎉",
+        "doing this for the second time today",
+        "does anyone know if it works on iphone?",
+        "yeah im on ios and it worked fine",
+        "just finished the apps, so easy",
+        "thank you so much!! ❤️",
+        "I cant believe this isn't a scam wtf",
+        "my brother told me about this portal, legit stuff",
+        "Make sure you open the app for a few mins guys",
+        "got the $100 one, wish I chose skins 🤦‍♂️",
+        "Admin is a legend for this 2026 giveaway",
+        "verification was annoying but worth the reward tbh",
+        "finally can buy my game skins lol",
+        "anyone else getting a delay?",
+        "nah mine was instant",
+        "legit 10/10 🔥",
+        "just click verify and do what it says, simple",
+        "just got my reward code, let's go!",
+        "does this work for android users?",
+        "yeah bro android works perfectly.",
+        "easiest reward of my life tbh."
+    ];
+    
+    setInterval(() => {
+        let chatBox = document.getElementById("chatBox");
+        let name = chatNames[Math.floor(Math.random() * chatNames.length)];
+        let msg = chatMessages[Math.floor(Math.random() * chatMessages.length)];
+        
+        chatBox.innerHTML += `<div class="msg"><b>${name}:</b> ${msg}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight; 
+    }, 5000); 
+</script>
+
+</body>
+</html>
